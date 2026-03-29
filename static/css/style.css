@@ -1,0 +1,477 @@
+/*
+ * Taskly — Clean, warm, minimal stylesheet
+ * A light "human" design with soft colors
+ */
+
+/* ── Design Tokens ─────────────────────────────────── */
+:root {
+    --bg:           #f5f3ef;
+    --card:         #ffffff;
+    --border:       #e8e4de;
+    --border-focus: #b8a9c3;
+
+    --accent:       #7c6ca8;
+    --accent-light: #ece7f3;
+    --accent-hover: #6a5a96;
+
+    --green:        #4caf82;
+    --green-bg:     #eaf7f0;
+    --red:          #d96b6b;
+    --red-bg:       #fceaea;
+    --amber:        #d4a04a;
+    --amber-bg:     #fef7e8;
+    --blue:         #5a9fd4;
+    --blue-bg:      #eaf3fb;
+
+    --text:         #3a3535;
+    --text-light:   #8a8280;
+    --text-muted:   #b5b0ab;
+
+    --font:         'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius:       12px;
+    --shadow:       0 2px 12px rgba(0,0,0,0.06);
+    --shadow-md:    0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html { font-size: 16px; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem 1rem 4rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+
+/* ── Card container ────────────────────────────────── */
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 2rem 1.75rem;
+}
+
+/* ── Header ────────────────────────────────────────── */
+.header {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+}
+
+.header .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+}
+
+/* User greeting bar */
+.user-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.user-bar .greeting {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.user-bar .greeting strong {
+    color: var(--text);
+}
+
+.user-bar .logout-link {
+    font-size: 0.78rem;
+    color: var(--red);
+    transition: opacity 0.2s;
+}
+
+.user-bar .logout-link:hover {
+    opacity: 0.7;
+}
+
+
+/* ── Flash messages ────────────────────────────────── */
+.flash-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.flash-success { background: var(--green-bg); color: var(--green); }
+.flash-warning { background: var(--amber-bg); color: var(--amber); }
+.flash-danger  { background: var(--red-bg);   color: var(--red); }
+.flash-info    { background: var(--blue-bg);  color: var(--blue); }
+
+.flash-close {
+    background: none; border: none;
+    color: inherit; cursor: pointer;
+    font-size: 1rem; opacity: 0.6;
+    transition: opacity 0.2s;
+}
+.flash-close:hover { opacity: 1; }
+
+
+/* ── Stats bar ─────────────────────────────────────── */
+.stats-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.stat {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 0.3rem;
+    background: var(--bg);
+    border-radius: 8px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+}
+
+.stat-pending { color: var(--amber); }
+.stat-done    { color: var(--green); }
+
+
+/* ── Add form ──────────────────────────────────────── */
+.add-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.add-form input[type="text"] {
+    flex: 1;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-form input[type="text"]::placeholder {
+    color: var(--text-muted);
+}
+
+.add-form input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.65rem 1.1rem;
+    font-family: var(--font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-add {
+    background: var(--accent);
+    color: #fff;
+}
+.btn-add:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(124,108,168,0.25);
+}
+
+.btn-clear {
+    background: var(--bg);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    padding: 0.5rem 0.9rem;
+}
+.btn-clear:hover {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: #f0d0d0;
+}
+
+/* Full-width button (for auth pages) */
+.btn-block {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+}
+
+
+/* ── Task list ─────────────────────────────────────── */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 0.8rem;
+    background: var(--bg);
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.task-item:hover {
+    background: #efecea;
+    transform: translateX(2px);
+}
+
+/* Checkbox */
+.task-toggle { flex-shrink: 0; }
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    font-size: 0.7rem;
+    color: transparent;
+    transition: all 0.2s;
+}
+
+.checkbox:hover {
+    border-color: var(--accent);
+}
+
+.checkbox.checked {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+/* Task content */
+.task-content { flex: 1; min-width: 0; }
+
+.task-title {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.task-date {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+.task-item.completed { opacity: 0.55; }
+.task-item.completed:hover { opacity: 0.75; }
+
+/* Delete */
+.btn-delete {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+.btn-delete:hover {
+    background: var(--red-bg);
+    color: var(--red);
+}
+
+
+/* ── Empty state ───────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.empty-icon { font-size: 2.4rem; margin-bottom: 0.5rem; }
+
+.empty-state h3 {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+.empty-state p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+
+/* ── Actions bar ───────────────────────────────────── */
+.actions-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+
+/* ── Footer ────────────────────────────────────────── */
+.footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.footer .heart { color: var(--red); }
+
+
+/* ═══════════════════════════════════════════════════════
+   AUTH PAGES (login / signup)
+   ═══════════════════════════════════════════════════════ */
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 2.25rem 2rem;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.auth-header p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.auth-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.auth-footer a:hover {
+    opacity: 0.7;
+}
+
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 520px) {
+    body { padding: 1.5rem 0.75rem 3rem; }
+
+    .container, .auth-container {
+        padding: 1.5rem 1.15rem;
+    }
+
+    .add-form { flex-direction: column; }
+    .btn-add  { width: 100%; }
+}
